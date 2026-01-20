@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>View Driver-Truck Mappings</h2>
+<form method="post" action="{{ url_for('view_mappings') }}">
+    <input type="text" name="search" placeholder="Search by driver name" value="{{ request.form.get('search', '') }}">
+    <button type="submit">Search</button>
+</form>
+
+<br><br>
+
+<table>
+    <thead>
+        <tr>
+            <th>Driver Name</th>
+            <th>Driver Employee ID</th>
+            <th>Truck Name</th>
+            <th>Truck License Plate</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for mapping in mappings %}
+        <tr>
+            <td>{{ mapping.driver.name }}</td>
+            <td>{{ mapping.driver.employee_id }}</td>
+            <td>{{ mapping.truck.name }}</td>
+            <td>{{ mapping.truck.license_plate }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<br>
+<a href="{{ url_for('admin_dashboard') }}" class="button">Back to Main Menu</a>
+{% endblock %}

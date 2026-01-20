@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Map Driver to Truck</h2>
+<form method="post">
+    <label for="driver_id">Select Driver:</label>
+    <select id="driver_id" name="driver_id" required>
+        {% for driver in drivers %}
+        <option value="{{ driver.id }}">{{ driver.name }} ({{ driver.employee_id }})</option>
+        {% endfor %}
+    </select>
+    <br>
+    <label for="truck_id">Select Truck:</label>
+    <select id="truck_id" name="truck_id" required>
+        {% for truck in trucks %}
+        <option value="{{ truck.id }}">{{ truck.name }} ({{ truck.license_plate }})</option>
+        {% endfor %}
+    </select>
+    <br>
+    <button type="submit">Map Driver to Truck</button>
+</form>
+{% endblock %}

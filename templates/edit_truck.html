@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Truck</h2>
+<form method="post">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="{{ truck.name }}" required>
+    <br>
+    <label for="license_plate">License Plate:</label>
+    <input type="text" id="license_plate" name="license_plate" value="{{ truck.license_plate }}" required>
+    <br>
+    <button type="submit">Save Changes</button>
+</form>
+{% endblock %}

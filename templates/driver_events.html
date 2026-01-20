@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Drowsiness Events</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>Screenshot</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+        <tr>
+            <td>{{ event.timestamp }}</td>
+            <td><img src="{{ url_for('static', filename=event.screenshot_path) }}" alt="Screenshot"></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<br>
+<a href="{{ url_for('admin_dashboard') }}" class="button">Back to Main Menu</a>
+{% endblock %}

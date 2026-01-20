@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<body style="font-family: Arial, sans-serif; background-color: #f0f8ff; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center;">
+
+    <h2 style="color: #4a90e2; text-align: center;">Dashboard</h2>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+
+        <div style="background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 200px; text-align: center; transition: transform 0.3s;">
+            <a href="{{ url_for('add_driver') }}" style="text-decoration: none; color: #4a90e2; font-weight: bold; display: block;">Add Driver</a>
+        </div>
+
+        <div style="background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 200px; text-align: center; transition: transform 0.3s;">
+            <a href="{{ url_for('add_truck') }}" style="text-decoration: none; color: #4a90e2; font-weight: bold; display: block;">Add Truck</a>
+        </div>
+
+        <div style="background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 200px; text-align: center; transition: transform 0.3s;">
+            <a href="{{ url_for('view_drivers') }}" style="text-decoration: none; color: #4a90e2; font-weight: bold; display: block;">View Drivers</a>
+        </div>
+
+        <div style="background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 200px; text-align: center; transition: transform 0.3s;">
+            <a href="{{ url_for('view_trucks') }}" style="text-decoration: none; color: #4a90e2; font-weight: bold; display: block;">View Trucks</a>
+        </div>
+
+        <div style="background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 200px; text-align: center; transition: transform 0.3s;">
+            <a href="{{ url_for('map_driver_to_truck') }}" style="text-decoration: none; color: #4a90e2; font-weight: bold; display: block;">Map Driver to Truck</a>
+        </div>
+
+        <div style="background-color: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); width: 200px; text-align: center; transition: transform 0.3s;">
+            <a href="{{ url_for('view_mappings') }}" style="text-decoration: none; color: #4a90e2; font-weight: bold; display: block;">View Driver-Truck Mappings</a>
+        </div>
+
+    </div>
+
+    <br>
+
+    <div style="text-align: center;">
+        <a href="{{ url_for('logout') }}" class="button" style="display: inline-block; padding: 10px 20px; background-color: #4a90e2; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; transition: background-color 0.3s;">Logout</a>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('div[style*="width: 200px;"]');
+
+        cards.forEach(card => {
+            card.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            card.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        document.querySelector('.button').addEventListener('mouseover', function() {
+            this.style.backgroundColor = '#357abd';
+        });
+        document.querySelector('.button').addEventListener('mouseout', function() {
+            this.style.backgroundColor = '#4a90e2';
+        });
+    </script>
+</body>
+
+
+{% endblock %}
