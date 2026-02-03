@@ -66,14 +66,17 @@ The detection system uses **OpenCV and Haar Cascade classifiers** to monitor dri
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/your-username/drowsiness-detection-system.git
-
+```
 ### Install dependancies
+```
 pip install -r requirements.txt
+```
 
 run app.py
 
-📌 Use Cases
 
+📌 Use Cases
+```
 Trucking and logistics companies
 
 Fleet safety monitoring
@@ -83,9 +86,9 @@ Driver performance tracking
 Research and academic demonstrations
 
 Proof-of-concept driver assistance systems
-
+```
 🚀 Future Improvements
-
+```
 Real-time alerts on the web dashboard
 
 GPS-based truck tracking
@@ -95,3 +98,5 @@ Mobile app integration
 Machine learning–based fatigue detection
 
 Analytics and reporting on driver alertness trends
+
+
